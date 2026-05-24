@@ -1,0 +1,32 @@
+risks:
+  - id: source_instability
+    title: "数据源不稳定"
+    level: high
+    impact: "影响日报完整性与周报时效"
+    mitigation:
+      - "多源冗余"
+      - "失败重试与降级采集"
+      - "源健康度监控告警"
+  - id: model_hallucination
+    title: "模型幻觉与结论偏差"
+    level: high
+    impact: "误导管理决策"
+    mitigation:
+      - "规则+模型双校验"
+      - "高风险条目人工复核"
+      - "trace_id 全链路回溯"
+  - id: metric_inconsistency
+    title: "跨系统指标口径不一致"
+    level: medium
+    impact: "报表冲突，失去信任"
+    mitigation:
+      - "统一指标字典与血缘"
+      - "版本化口径发布流程"
+  - id: private_cloud_capacity
+    title: "私有云资源瓶颈"
+    level: medium
+    impact: "高峰期报告生成超时"
+    mitigation:
+      - "容量压测"
+      - "弹性扩容到混合云"
+      - "队列优先级调度"

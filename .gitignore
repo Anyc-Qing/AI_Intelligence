@@ -8,6 +8,8 @@ venv/
 data/raw/*.json
 data/daily/*.md
 data/weekly/*.md
+data/daily/*.meta.json
+data/weekly/*.meta.json
 data/archive/
 data/logs/
 

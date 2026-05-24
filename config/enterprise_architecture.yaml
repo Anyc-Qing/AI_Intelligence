@@ -1,0 +1,156 @@
+architecture:
+  name: "Enterprise Intelligence Platform"
+  strategy: "private_hybrid_cloud"
+  scale_target: "large"
+  principles:
+    - "domain_decoupling"
+    - "event_driven"
+    - "traceability_first"
+    - "policy_governance"
+    - "progressive_evolution"
+
+domains:
+  business:
+    - id: iam
+      name: "Identity & Access Management"
+      responsibilities:
+        - "user_and_org_management"
+        - "rbac_abac_policy"
+        - "sso_and_session_governance"
+      owned_data:
+        - users
+        - organizations
+        - roles
+        - policies
+    - id: workflow
+      name: "Workflow Center"
+      responsibilities:
+        - "approval_orchestration"
+        - "task_lifecycle"
+        - "notification_dispatch"
+      owned_data:
+        - workflows
+        - tasks
+        - approvals
+    - id: report
+      name: "Enterprise Report Center"
+      responsibilities:
+        - "template_versioning"
+        - "distribution_and_subscription"
+        - "archive_and_retention"
+      owned_data:
+        - report_templates
+        - report_jobs
+        - report_deliveries
+
+  intelligence:
+    - id: source_collector
+      name: "Source Collector"
+      responsibilities:
+        - "source_ingestion"
+        - "source_reliability_scoring"
+      owned_data:
+        - source_registry
+        - ingestion_logs
+    - id: processing_pipeline
+      name: "Processing Pipeline"
+      responsibilities:
+        - "normalization"
+        - "deduplication"
+        - "quality_validation"
+      owned_data:
+        - normalized_items
+        - quality_checks
+    - id: intelligence_engine
+      name: "Intelligence Engine"
+      responsibilities:
+        - "classification_and_summary"
+        - "trend_and_delta_analysis"
+        - "cross_source_conflict_detection"
+      owned_data:
+        - intelligence_facts
+        - inference_records
+    - id: report_composer
+      name: "Report Composer"
+      responsibilities:
+        - "daily_weekly_monthly_composition"
+        - "executive_brief_generation"
+      owned_data:
+        - report_drafts
+        - report_snapshots
+
+data_boundary_rules:
+  strict_ownership: true
+  cross_domain_access:
+    - from: workflow
+      to: report
+      mode: "api_read_write"
+      reason: "approval_result_updates_report_status"
+    - from: intelligence_engine
+      to: report
+      mode: "event_publish"
+      reason: "intelligence_findings_feed_report_templates"
+    - from: source_collector
+      to: processing_pipeline
+      mode: "event_publish"
+      reason: "raw_ingestion_triggers_normalization"
+  forbidden_direct_links:
+    - from: source_collector
+      to: report
+      reason: "must_go_through_pipeline_and_engine"
+    - from: iam
+      to: intelligence_engine
+      reason: "no_business_user_data_inference_without_policy"
+
+nfr_baseline:
+  availability:
+    core: "99.9%"
+    report_generation: "99.5%"
+  recovery:
+    rpo_minutes: 15
+    rto_minutes: 120
+  performance:
+    key_query_p95_ms: 2000
+  security:
+    - "tls_everywhere"
+    - "encryption_at_rest"
+    - "least_privilege_access"
+    - "audit_trail_immutable"
+
+roadmap:
+  - phase: "phase_1"
+    timeline: "0-2_months"
+    goals:
+      - "iam_report_core_mvp"
+      - "daily_report_automation"
+      - "audit_foundation"
+    acceptance:
+      - "daily_report_success_rate_gte_95_percent"
+      - "all_reports_traceable_to_sources"
+  - phase: "phase_2"
+    timeline: "2-4_months"
+    goals:
+      - "knowledge_and_search_enhancement"
+      - "weekly_trend_analysis"
+      - "model_gateway_governance"
+    acceptance:
+      - "weekly_report_with_conflict_detection"
+      - "policy_versioned_generation"
+  - phase: "phase_3"
+    timeline: "4-8_months"
+    goals:
+      - "domain_service_split"
+      - "human_review_workbench"
+      - "quality_metrics_dashboard"
+    acceptance:
+      - "accuracy_review_sla_defined"
+      - "high_risk_reports_manual_reviewed"
+  - phase: "phase_4"
+    timeline: "8+_months"
+    goals:
+      - "hybrid_cloud_federation"
+      - "cross_region_disaster_recovery"
+      - "cost_aware_scheduling"
+    acceptance:
+      - "drill_passed_twice_per_quarter"
+      - "cost_per_report_tracked"

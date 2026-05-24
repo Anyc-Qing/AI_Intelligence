@@ -41,11 +41,20 @@ class Storage:
                 items.extend(data.get("items", []))
         return items
 
-    def save_report(self, report_type: str, content: str, report_date: date | None = None) -> Path:
+    def save_report(
+        self,
+        report_type: str,
+        content: str,
+        report_date: date | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> Path:
         report_date = report_date or date.today()
         subdir = "daily_dir" if report_type == "daily" else "weekly_dir"
         path = self.paths[subdir] / f"{report_date.isoformat()}.md"
         path.write_text(content, encoding="utf-8")
+        if metadata:
+            metadata_path = self.paths[subdir] / f"{report_date.isoformat()}.meta.json"
+            self.save_json(metadata_path, metadata)
         return path
 
     @staticmethod
