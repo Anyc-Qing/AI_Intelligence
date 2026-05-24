@@ -1,0 +1,446 @@
+# AI 编程工具注册表 - 支持对比分析与动态扩展
+# 新增工具: 复制条目或使用 `python -m src.main add-tool`
+
+tools:
+  # --- 国际主流 ---
+  - id: cursor
+    name: Cursor
+    vendor: Anysphere
+    region: international
+    type: ai_ide
+    status: active
+    website: "https://cursor.com"
+    pricing:
+      free_tier: true
+      pro_price_usd: 20
+      business_price_usd: 40
+    models_supported:
+      - composer-2.5
+      - gpt-5
+      - claude-opus-4-6
+      - claude-sonnet-4-6
+      - gemini-2.5-pro
+      - deepseek-v3.2
+    key_features:
+      - Agent 模式（多文件自主编辑）
+      - Tab 补全（Copilot++）
+      - 内联 Chat 与 Composer
+      - MCP 协议支持
+      - Background Agents / Cloud Agents
+      - Bugbot PR 审查
+      - 自定义 Rules / Skills
+    domestic_access:
+      level: good
+      notes: "国内可直接访问，部分 Cloud 功能需稳定网络"
+      payment: "支持信用卡"
+    strengths:
+      - 深度 IDE 集成，Agent 工作流成熟
+      - 自研 Composer 模型编程表现优秀
+      - MCP 生态扩展能力强
+    weaknesses:
+      - 订阅制，高级功能需 Pro
+      - Cloud Agents 对网络有要求
+    score:
+      coding: 95
+      agent: 96
+      domestic_usability: 85
+      value: 88
+    last_updated: "2026-05"
+
+  - id: codex
+    name: OpenAI Codex
+    vendor: OpenAI
+    region: international
+    type: coding_agent
+    status: active
+    website: "https://openai.com/codex"
+    pricing:
+      free_tier: false
+      pro_price_usd: 20
+      notes: "包含在 ChatGPT Pro / Plus 或 API 按量计费"
+    models_supported:
+      - codex
+      - gpt-5
+      - o3
+    key_features:
+      - Cloud Agent（云端自主编程）
+      - CLI 集成
+      - GitHub / IDE 插件
+      - 代码审查与 PR 自动化
+      - 沙箱环境执行
+    domestic_access:
+      level: limited
+      notes: "需 API 代理或海外网络，国内直连不稳定"
+      payment: "需海外支付方式"
+    strengths:
+      - OpenAI 最新编程模型加持
+      - Cloud Agent 自主性强
+      - 与 GitHub 生态深度整合
+    weaknesses:
+      - 国内访问受限
+      - 非传统 IDE，更偏 Agent 工作流
+    score:
+      coding: 97
+      agent: 95
+      domestic_usability: 45
+      value: 80
+    last_updated: "2026-05"
+
+  - id: claude-code
+    name: Claude Code
+    vendor: Anthropic
+    region: international
+    type: cli_agent
+    status: active
+    website: "https://docs.anthropic.com/en/docs/claude-code"
+    pricing:
+      free_tier: false
+      pro_price_usd: 20
+      max_price_usd: 100
+    models_supported:
+      - claude-opus-4-6
+      - claude-sonnet-4-6
+      - claude-haiku-4-5
+    key_features:
+      - 终端 CLI Agent
+      - 多文件编辑与 Git 操作
+      - MCP 协议支持
+      - VS Code / JetBrains 插件
+      - 子 Agent 并行任务
+      - Hooks 自动化
+    domestic_access:
+      level: limited
+      notes: "CLI 可配合 API 代理使用，官方订阅需海外账号"
+      payment: "需海外支付"
+    strengths:
+      - Claude 模型代码理解能力顶尖
+      - CLI 灵活，适合 DevOps 工作流
+      - MCP 与 Hooks 扩展性好
+    weaknesses:
+      - 无独立 IDE，依赖终端
+      - 国内官方渠道受限
+    score:
+      coding: 96
+      agent: 94
+      domestic_usability: 50
+      value: 85
+    last_updated: "2026-05"
+
+  - id: github-copilot
+    name: GitHub Copilot
+    vendor: GitHub / Microsoft
+    region: international
+    type: ide_plugin
+    status: active
+    website: "https://github.com/features/copilot"
+    pricing:
+      free_tier: true
+      pro_price_usd: 10
+      business_price_usd: 19
+    models_supported:
+      - gpt-5
+      - claude-sonnet-4-6
+      - gemini-2.5-pro
+    key_features:
+      - 行内补全
+      - Copilot Chat
+      - Copilot Workspace（Agent）
+      - PR 审查
+      - 多 IDE 支持
+    domestic_access:
+      level: moderate
+      notes: "GitHub 国内访问不稳定，Copilot 需科学上网"
+    strengths:
+      - 生态最广，IDE 覆盖全面
+      - 与 GitHub 工作流无缝
+      - 价格相对亲民
+    weaknesses:
+      - Agent 能力弱于 Cursor / Codex
+      - 国内 GitHub 访问问题
+    score:
+      coding: 88
+      agent: 78
+      domestic_usability: 55
+      value: 90
+    last_updated: "2026-05"
+
+  - id: windsurf
+    name: Windsurf (Codeium)
+    vendor: Codeium
+    region: international
+    type: ai_ide
+    status: active
+    website: "https://windsurf.com"
+    pricing:
+      free_tier: true
+      pro_price_usd: 15
+    models_supported:
+      - claude-sonnet-4-6
+      - gpt-5
+      - deepseek-v3.2
+    key_features:
+      - Cascade Agent 模式
+      - Flow 状态感知
+      - 多模型切换
+    domestic_access:
+      level: moderate
+      notes: "基本可用，部分功能需稳定网络"
+    strengths:
+      - 免费层慷慨
+      - Cascade Agent 体验流畅
+    weaknesses:
+      - 品牌认知度低于 Cursor
+    score:
+      coding: 90
+      agent: 88
+      domestic_usability: 70
+      value: 92
+    last_updated: "2026-05"
+
+  # --- 国内主流 ---
+  - id: trae
+    name: Trae
+    vendor: 字节跳动
+    region: domestic
+    type: ai_ide
+    status: active
+    website: "https://www.trae.com.cn"
+    pricing:
+      free_tier: true
+      pro_price_cny: 0
+      notes: "目前免费"
+    models_supported:
+      - doubao-2.0-pro
+      - deepseek-v3.2
+      - gpt-4o
+      - claude-sonnet
+    key_features:
+      - Builder 模式（Agent 自主编程）
+      - 中英文界面
+      - 国内模型优先
+      - SOLO 模式（全自动开发）
+    domestic_access:
+      level: excellent
+      notes: "国内直连，字节官方支持"
+      payment: "免费 / 国内支付"
+    strengths:
+      - 国内访问无障碍
+      - 免费使用
+      - Builder Agent 能力不错
+    weaknesses:
+      - 生态较新，插件不如 Cursor 丰富
+      - 国际化支持有限
+    score:
+      coding: 88
+      agent: 90
+      domestic_usability: 98
+      value: 95
+    last_updated: "2026-05"
+
+  - id: tongyi-lingma
+    name: 通义灵码
+    vendor: 阿里巴巴
+    region: domestic
+    type: ide_plugin
+    status: active
+    website: "https://tongyi.aliyun.com/lingma"
+    pricing:
+      free_tier: true
+      pro_price_cny: 0
+      notes: "个人版免费"
+    models_supported:
+      - qwen3-coder
+      - qwen3-max
+    key_features:
+      - 行内补全
+      - 智能问答
+      - 代码解释与优化
+      - 企业版私有化部署
+    domestic_access:
+      level: excellent
+      notes: "阿里云官方，国内全功能可用"
+    strengths:
+      - 通义千问编程模型加持
+      - 企业私有化方案成熟
+      - 完全免费个人版
+    weaknesses:
+      - Agent 自主编程能力有限
+      - 主要面向补全而非 Agent
+    score:
+      coding: 85
+      agent: 70
+      domestic_usability: 98
+      value: 95
+    last_updated: "2026-05"
+
+  - id: codegeex
+    name: CodeGeeX
+    vendor: 智谱AI
+    region: domestic
+    type: ide_plugin
+    status: active
+    website: "https://codegeex.cn"
+    pricing:
+      free_tier: true
+      pro_price_cny: 0
+    models_supported:
+      - codegeex-4
+      - glm-5
+    key_features:
+      - 代码补全
+      - 代码翻译
+      - 自动生成注释
+      - 支持 100+ 语言
+    domestic_access:
+      level: excellent
+    strengths:
+      - 清华系背景，学术社区活跃
+      - 开源模型可本地部署
+    weaknesses:
+      - Agent 能力较弱
+      - 产品迭代速度一般
+    score:
+      coding: 82
+      agent: 65
+      domestic_usability: 98
+      value: 92
+    last_updated: "2026-05"
+
+  - id: comate
+    name: Comate（文心快码）
+    vendor: 百度
+    region: domestic
+    type: ide_plugin
+    status: active
+    website: "https://comate.baidu.com"
+    pricing:
+      free_tier: true
+      pro_price_cny: 0
+    models_supported:
+      - ernie-5.0
+    key_features:
+      - 智能补全
+      - 自然语言生成代码
+      - 代码审查
+      - 私有化部署
+    domestic_access:
+      level: excellent
+    strengths:
+      - 百度生态整合
+      - 企业级安全合规
+    weaknesses:
+      - Agent 模式不成熟
+    score:
+      coding: 83
+      agent: 68
+      domestic_usability: 98
+      value: 90
+    last_updated: "2026-05"
+
+  - id: codefuse
+    name: CodeFuse
+    vendor: 蚂蚁集团
+    region: domestic
+    type: ide_plugin
+    status: active
+    website: "https://codefuse.alipay.com"
+    pricing:
+      free_tier: true
+    models_supported:
+      - codefuse-code
+    key_features:
+      - 代码补全
+      - 单测生成
+      - 代码解释
+    domestic_access:
+      level: excellent
+    strengths:
+      - 金融级代码质量
+      - 开源模型 CodeFuse-CodeLLama
+    weaknesses:
+      - 面向 Java 生态为主
+      - Agent 能力有限
+    score:
+      coding: 80
+      agent: 60
+      domestic_usability: 98
+      value: 88
+    last_updated: "2026-05"
+
+  - id: marscode
+    name: MarsCode
+    vendor: 字节跳动
+    region: domestic
+    type: ide_plugin
+    status: active
+    website: "https://www.marscode.cn"
+    pricing:
+      free_tier: true
+    models_supported:
+      - doubao-2.0-pro
+    key_features:
+      - AI 补全
+      - AI Chat
+      - 云端 IDE
+    domestic_access:
+      level: excellent
+    strengths:
+      - 免费
+      - 云端 IDE 开箱即用
+    weaknesses:
+      - 功能相对基础
+      - 与 Trae 存在产品重叠
+    score:
+      coding: 78
+      agent: 55
+      domestic_usability: 98
+      value: 90
+    last_updated: "2026-05"
+
+  - id: iflycode
+    name: iFlyCode
+    vendor: 科大讯飞
+    region: domestic
+    type: ide_plugin
+    status: active
+    website: "https://iflycode.xfyun.cn"
+    pricing:
+      free_tier: true
+    models_supported:
+      - spark-coder
+    key_features:
+      - 智能补全
+      - 代码搜索
+      - 企业定制
+    domestic_access:
+      level: excellent
+    strengths:
+      - 政企市场渗透率高
+      - 支持国产化环境
+    weaknesses:
+      - 模型能力相对落后
+    score:
+      coding: 75
+      agent: 55
+      domestic_usability: 98
+      value: 85
+    last_updated: "2026-05"
+
+# 对比维度说明
+comparison_dimensions:
+  - id: coding
+    name: "编程能力"
+    weight: 0.30
+    description: "代码生成质量、补全准确率、多语言支持"
+  - id: agent
+    name: "Agent 自主性"
+    weight: 0.25
+    description: "多文件编辑、自主规划、工具调用能力"
+  - id: domestic_usability
+    name: "国内可用性"
+    weight: 0.25
+    description: "访问稳定性、支付便利性、合规性"
+  - id: value
+    name: "性价比"
+    weight: 0.20
+    description: "功能与价格综合评估"

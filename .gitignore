@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Data (保留目录结构)
+data/raw/*.json
+data/daily/*.md
+data/weekly/*.md
+data/archive/
+data/logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store

@@ -1,0 +1,21 @@
+{
+  "id": "new-model-example",
+  "vendor": "厂商名",
+  "family": "模型系列",
+  "region": "domestic",
+  "latest_version": "v1.0",
+  "versions": [
+    {
+      "version": "v1.0",
+      "release_date": "2026-05",
+      "context_window": 128000,
+      "modalities": ["text"],
+      "coding_score": 85,
+      "notes": "版本说明"
+    }
+  ],
+  "pricing_tier": "low",
+  "api_available": true,
+  "domestic_access": ["direct"],
+  "tags": ["domestic", "coding"]
+}

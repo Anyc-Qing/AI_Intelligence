@@ -1,0 +1,303 @@
+# AI 大模型注册表 - 支持多版本追踪与动态更新
+# 新增模型: 复制条目并修改 id，或在 CLI 中使用 `python -m src.main add-model`
+
+models:
+  # --- OpenAI ---
+  - id: gpt-5
+    vendor: OpenAI
+    family: GPT
+    region: international
+    latest_version: "gpt-5"
+    versions:
+      - version: "gpt-5"
+        release_date: "2025-08"
+        context_window: 256000
+        modalities: [text, image, audio]
+        coding_score: 95
+        notes: "旗舰推理模型，编程与 Agent 能力显著提升"
+      - version: "gpt-5-mini"
+        release_date: "2025-08"
+        context_window: 128000
+        modalities: [text, image]
+        coding_score: 88
+    pricing_tier: premium
+    api_available: true
+    domestic_access: [api_proxy, azure_china]
+    tags: [flagship, reasoning, coding]
+
+  - id: o3
+    vendor: OpenAI
+    family: O-series
+    region: international
+    latest_version: "o3"
+    versions:
+      - version: "o3"
+        release_date: "2025-04"
+        context_window: 200000
+        modalities: [text, image]
+        coding_score: 94
+        notes: "深度推理模型，数学与代码表现顶尖"
+      - version: "o4-mini"
+        release_date: "2025-04"
+        context_window: 128000
+        modalities: [text, image]
+        coding_score: 90
+    pricing_tier: premium
+    api_available: true
+    domestic_access: [api_proxy]
+    tags: [reasoning, math, coding]
+
+  - id: codex
+    vendor: OpenAI
+    family: Codex
+    region: international
+    latest_version: "codex"
+    versions:
+      - version: "codex"
+        release_date: "2025-05"
+        context_window: 192000
+        modalities: [text]
+        coding_score: 97
+        notes: "专为软件工程优化的编程 Agent 模型，支持 Cloud Agents"
+    pricing_tier: premium
+    api_available: true
+    domestic_access: [api_proxy]
+    tags: [coding, agent, software-engineering]
+
+  # --- Anthropic ---
+  - id: claude-opus
+    vendor: Anthropic
+    family: Claude
+    region: international
+    latest_version: "claude-opus-4-6"
+    versions:
+      - version: "claude-opus-4-6"
+        release_date: "2026-02"
+        context_window: 200000
+        modalities: [text, image]
+        coding_score: 96
+        notes: "Claude 4.6 旗舰，长上下文代码理解能力极强"
+      - version: "claude-sonnet-4-6"
+        release_date: "2026-02"
+        context_window: 200000
+        modalities: [text, image]
+        coding_score: 93
+      - version: "claude-haiku-4-5"
+        release_date: "2025-10"
+        context_window: 200000
+        modalities: [text, image]
+        coding_score: 85
+    pricing_tier: premium
+    api_available: true
+    domestic_access: [api_proxy, aws_bedrock]
+    tags: [flagship, coding, long-context]
+
+  # --- Google ---
+  - id: gemini
+    vendor: Google
+    family: Gemini
+    region: international
+    latest_version: "gemini-2.5-pro"
+    versions:
+      - version: "gemini-2.5-pro"
+        release_date: "2025-03"
+        context_window: 1000000
+        modalities: [text, image, audio, video]
+        coding_score: 92
+        notes: "百万 token 上下文，多模态能力突出"
+      - version: "gemini-2.5-flash"
+        release_date: "2025-03"
+        context_window: 1000000
+        modalities: [text, image]
+        coding_score: 87
+    pricing_tier: mid
+    api_available: true
+    domestic_access: [api_proxy]
+    tags: [multimodal, long-context]
+
+  # --- 国内模型 ---
+  - id: deepseek-v3
+    vendor: DeepSeek
+    family: DeepSeek
+    region: domestic
+    latest_version: "deepseek-v3.2"
+    versions:
+      - version: "deepseek-v3.2"
+        release_date: "2025-12"
+        context_window: 128000
+        modalities: [text]
+        coding_score: 94
+        notes: "国产开源标杆，代码与推理性价比极高"
+      - version: "deepseek-v3"
+        release_date: "2024-12"
+        context_window: 128000
+        modalities: [text]
+        coding_score: 91
+      - version: "deepseek-r1"
+        release_date: "2025-01"
+        context_window: 128000
+        modalities: [text]
+        coding_score: 93
+        notes: "推理增强版，对标 o1"
+    pricing_tier: low
+    api_available: true
+    domestic_access: [direct, api]
+    tags: [open-source, coding, reasoning, domestic]
+
+  - id: qwen
+    vendor: 阿里巴巴
+    family: 通义千问
+    region: domestic
+    latest_version: "qwen3-max"
+    versions:
+      - version: "qwen3-max"
+        release_date: "2025-09"
+        context_window: 256000
+        modalities: [text, image]
+        coding_score: 91
+      - version: "qwen3-coder"
+        release_date: "2025-07"
+        context_window: 256000
+        modalities: [text]
+        coding_score: 93
+        notes: "编程专用版本"
+      - version: "qwen2.5-72b"
+        release_date: "2024-09"
+        context_window: 128000
+        modalities: [text]
+        coding_score: 86
+    pricing_tier: low
+    api_available: true
+    domestic_access: [direct, dashscope]
+    tags: [domestic, coding, open-source]
+
+  - id: glm
+    vendor: 智谱AI
+    family: GLM
+    region: domestic
+    latest_version: "glm-5"
+    versions:
+      - version: "glm-5"
+        release_date: "2025-10"
+        context_window: 128000
+        modalities: [text, image]
+        coding_score: 90
+      - version: "glm-4.5"
+        release_date: "2025-07"
+        context_window: 128000
+        modalities: [text]
+        coding_score: 87
+      - version: "codegeex-4"
+        release_date: "2024-06"
+        context_window: 128000
+        modalities: [text]
+        coding_score: 85
+        notes: "编程专用模型"
+    pricing_tier: low
+    api_available: true
+    domestic_access: [direct, zhipu_api]
+    tags: [domestic, coding]
+
+  - id: kimi
+    vendor: 月之暗面
+    family: Kimi
+    region: domestic
+    latest_version: "kimi-k2"
+    versions:
+      - version: "kimi-k2"
+        release_date: "2025-11"
+        context_window: 2000000
+        modalities: [text]
+        coding_score: 89
+        notes: "超长上下文，Agent 能力增强"
+    pricing_tier: mid
+    api_available: true
+    domestic_access: [direct]
+    tags: [domestic, long-context, agent]
+
+  - id: doubao
+    vendor: 字节跳动
+    family: 豆包
+    region: domestic
+    latest_version: "doubao-2.0-pro"
+    versions:
+      - version: "doubao-2.0-pro"
+        release_date: "2025-08"
+        context_window: 256000
+        modalities: [text, image]
+        coding_score: 88
+    pricing_tier: low
+    api_available: true
+    domestic_access: [direct, volcengine]
+    tags: [domestic]
+
+  - id: ernie
+    vendor: 百度
+    family: 文心
+    region: domestic
+    latest_version: "ernie-5.0"
+    versions:
+      - version: "ernie-5.0"
+        release_date: "2025-06"
+        context_window: 128000
+        modalities: [text, image]
+        coding_score: 87
+    pricing_tier: low
+    api_available: true
+    domestic_access: [direct, qianfan]
+    tags: [domestic]
+
+  - id: hunyuan
+    vendor: 腾讯
+    family: 混元
+    region: domestic
+    latest_version: "hunyuan-t1"
+    versions:
+      - version: "hunyuan-t1"
+        release_date: "2025-03"
+        context_window: 256000
+        modalities: [text, image]
+        coding_score: 88
+        notes: "推理增强版"
+    pricing_tier: low
+    api_available: true
+    domestic_access: [direct, tencent_cloud]
+    tags: [domestic, reasoning]
+
+  - id: minimax
+    vendor: MiniMax
+    family: MiniMax
+    region: domestic
+    latest_version: "minimax-m2"
+    versions:
+      - version: "minimax-m2"
+        release_date: "2025-10"
+        context_window: 1000000
+        modalities: [text]
+        coding_score: 86
+    pricing_tier: low
+    api_available: true
+    domestic_access: [direct]
+    tags: [domestic, long-context]
+
+  - id: cursor-composer
+    vendor: Cursor
+    family: Composer
+    region: international
+    latest_version: "composer-2.5"
+    versions:
+      - version: "composer-2.5"
+        release_date: "2026-01"
+        context_window: 200000
+        modalities: [text]
+        coding_score: 94
+        notes: "Cursor 自研编程模型，Agent 模式优化"
+      - version: "composer-1.5"
+        release_date: "2025-06"
+        context_window: 128000
+        modalities: [text]
+        coding_score: 90
+    pricing_tier: subscription
+    api_available: false
+    domestic_access: [direct]
+    tags: [coding, agent, ide-integrated]

@@ -1,0 +1,28 @@
+{
+  "id": "new-tool-example",
+  "name": "新工具名称",
+  "vendor": "厂商",
+  "region": "domestic",
+  "type": "ai_ide",
+  "status": "active",
+  "website": "https://example.com",
+  "pricing": {
+    "free_tier": true,
+    "notes": "定价说明"
+  },
+  "models_supported": ["model-1"],
+  "key_features": ["功能1", "功能2"],
+  "domestic_access": {
+    "level": "excellent",
+    "notes": "国内访问说明"
+  },
+  "strengths": ["优势1"],
+  "weaknesses": ["不足1"],
+  "score": {
+    "coding": 80,
+    "agent": 75,
+    "domestic_usability": 95,
+    "value": 90
+  },
+  "last_updated": "2026-05"
+}

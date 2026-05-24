@@ -1,0 +1,175 @@
+# 情报数据源配置 - 国际国内 RSS/API
+# 新增源: 添加条目后运行 collect 即可生效
+
+sources:
+  # --- 国际 AI 资讯 ---
+  - id: openai-blog
+    name: OpenAI Blog
+    url: "https://openai.com/blog/rss.xml"
+    region: international
+    category: vendor_official
+    language: en
+    enabled: true
+    tags: [models, products]
+
+  - id: anthropic-news
+    name: Anthropic News
+    url: "https://www.anthropic.com/rss.xml"
+    region: international
+    category: vendor_official
+    language: en
+    enabled: true
+    tags: [models, claude]
+
+  - id: google-ai-blog
+    name: Google AI Blog
+    url: "https://blog.google/technology/ai/rss/"
+    region: international
+    category: vendor_official
+    language: en
+    enabled: true
+    tags: [models, gemini]
+
+  - id: cursor-changelog
+    name: Cursor Changelog
+    url: "https://www.cursor.com/changelog/rss"
+    region: international
+    category: tool_updates
+    language: en
+    enabled: true
+    tags: [cursor, coding-tools]
+
+  - id: huggingface-blog
+    name: Hugging Face Blog
+    url: "https://huggingface.co/blog/feed.xml"
+    region: international
+    category: community
+    language: en
+    enabled: true
+    tags: [open-source, models]
+
+  - id: arxiv-ai
+    name: arXiv cs.AI
+    url: "http://export.arxiv.org/rss/cs.AI"
+    region: international
+    category: research
+    language: en
+    enabled: false
+    tags: [research, papers]
+    notes: "论文量大，默认关闭，可按需开启"
+
+  # --- 国内 AI 资讯 ---
+  - id: 36kr-ai
+    name: 36氪 AI 频道
+    url: "https://36kr.com/feed"
+    region: domestic
+    category: media
+    language: zh
+    enabled: true
+    tags: [domestic, industry]
+    filter_keywords: [AI, 人工智能, 大模型, GPT, Claude, DeepSeek, 编程]
+
+  - id: qbitai
+    name: 量子位
+    url: "https://www.qbitai.com/feed"
+    region: domestic
+    category: media
+    language: zh
+    enabled: true
+    tags: [domestic, models, coding]
+
+  - id: jiqizhixin
+    name: 机器之心
+    url: "https://www.jiqizhixin.com/rss"
+    region: domestic
+    category: media
+    language: zh
+    enabled: true
+    tags: [domestic, research, models]
+
+  - id: infoq-cn
+    name: InfoQ 中文
+    url: "https://www.infoq.cn/feed"
+    region: domestic
+    category: media
+    language: zh
+    enabled: true
+    tags: [domestic, engineering, coding-tools]
+
+  - id: oschina-ai
+    name: 开源中国
+    url: "https://www.oschina.net/news/rss"
+    region: domestic
+    category: community
+    language: zh
+    enabled: true
+    tags: [domestic, open-source, coding]
+
+  - id: deepseek-news
+    name: DeepSeek 官方
+    url: "https://api.deepseek.com/news/rss"
+    region: domestic
+    category: vendor_official
+    language: zh
+    enabled: false
+    tags: [domestic, models]
+    notes: "RSS 地址可能变动，失败时手动更新"
+
+  # --- 编程工具专项 ---
+  - id: github-blog
+    name: GitHub Blog
+    url: "https://github.blog/feed/"
+    region: international
+    category: tool_updates
+    language: en
+    enabled: true
+    tags: [copilot, coding-tools]
+
+  - id: devto-ai
+    name: DEV Community AI
+    url: "https://dev.to/feed/tag/ai"
+    region: international
+    category: community
+    language: en
+    enabled: true
+    tags: [coding-tools, tutorials]
+
+# 关键词监控 - 用于过滤与分类
+watch_keywords:
+  models:
+    - GPT
+    - Claude
+    - Gemini
+    - DeepSeek
+    - 通义
+    - Qwen
+    - GLM
+    - Kimi
+    - 豆包
+    - 文心
+    - 混元
+    - 大模型
+    - LLM
+    - 推理模型
+  coding_tools:
+    - Cursor
+    - Codex
+    - Claude Code
+    - Copilot
+    - Trae
+    - 通义灵码
+    - CodeGeeX
+    - 文心快码
+    - Windsurf
+    - AI 编程
+    - AI coding
+    - Agent
+  version_signals:
+    - 发布
+    - 更新
+    - release
+    - launch
+    - upgrade
+    - 新版本
+    - changelog
+    - v[0-9]

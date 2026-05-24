@@ -1,0 +1,32 @@
+# AI 情报分析系统 - 全局配置
+
+system:
+  name: "AI Intelligence Hub"
+  language: "zh-CN"
+  timezone: "Asia/Shanghai"
+
+paths:
+  data_dir: "data"
+  raw_dir: "data/raw"
+  daily_dir: "data/daily"
+  weekly_dir: "data/weekly"
+  archive_dir: "data/archive"
+
+reports:
+  daily:
+    title: "AI 情报日报"
+    max_items_per_source: 10
+    include_model_updates: true
+    include_tool_updates: true
+    include_domestic_focus: true
+  weekly:
+    title: "AI 情报周报"
+    lookback_days: 7
+    include_trends: true
+    include_tool_comparison: true
+    include_model_landscape: true
+
+collection:
+  request_timeout: 15
+  user_agent: "AI-Intelligence-Hub/1.0 (Research Bot)"
+  retry_count: 2
