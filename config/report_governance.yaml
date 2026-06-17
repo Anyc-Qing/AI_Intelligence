@@ -1,0 +1,36 @@
+templates:
+  daily:
+    version: "v2.1"
+    sections:
+      - "headlines"
+      - "model_updates"
+      - "tool_updates"
+      - "domestic_focus"
+      - "accuracy_overview"
+  weekly:
+    version: "v3.0"
+    sections:
+      - "executive_summary"
+      - "trend_analysis"
+      - "tool_comparison"
+      - "risk_and_outlook"
+      - "roadmap_progress"
+
+policies:
+  daily:
+    approval_required: false
+    approver_role: "ops_manager"
+    retention_days: 90
+  weekly:
+    approval_required: true
+    approver_role: "strategy_director"
+    retention_days: 365
+
+distribution:
+  daily:
+    - portal
+    - email
+  weekly:
+    - portal
+    - email
+    - executive_im

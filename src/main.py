@@ -12,9 +12,13 @@ from rich.table import Table
 
 from src.analyzers.model_tracker import ModelTracker
 from src.analyzers.tool_comparator import ToolComparator
+from src.architecture.domain_registry import DomainRegistry
+from src.architecture.roadmap_tracker import RoadmapTracker
 from src.collectors.rss_collector import RSSCollector
 from src.config_loader import ensure_data_dirs
+from src.governance.report_governance import ReportGovernance
 from src.reports.daily_report import DailyReportGenerator
+from src.reports.enterprise_report import EnterpriseReportGenerator
 from src.reports.weekly_report import WeeklyReportGenerator
 from src.storage.database import Storage
 
@@ -48,6 +52,64 @@ def cmd_weekly(_args: argparse.Namespace) -> None:
     generator = WeeklyReportGenerator()
     path = generator.run_and_save()
     console.print(f"[green]✅ 周报已生成: {path}[/]")
+
+
+def cmd_enterprise_report(_args: argparse.Namespace) -> None:
+    console.print("[bold blue]🏢 生成企业级治理报告...[/]")
+    generator = EnterpriseReportGenerator()
+    path = generator.run_and_save()
+    console.print(f"[green]✅ 企业级治理报告已生成: {path}[/]")
+
+
+def cmd_boundary_check(_args: argparse.Namespace) -> None:
+    registry = DomainRegistry()
+    violations = registry.validate_cross_domain_access()
+    if not violations:
+        console.print("[green]✅ 域边界校验通过，无冲突边[/]")
+        return
+    console.print(f"[red]❌ 发现 {len(violations)} 个域边界冲突[/]")
+    for issue in violations:
+        console.print(f"  - {issue.from_domain} -> {issue.to_domain}: {issue.reason}")
+
+
+def cmd_architecture(_args: argparse.Namespace) -> None:
+    registry = DomainRegistry()
+    summary = registry.architecture_summary()
+    console.print("[bold]企业架构概览[/]\n")
+    console.print(f"  名称: {summary['name']}")
+    console.print(f"  策略: {summary['strategy']}")
+    console.print(f"  规模: {summary['scale_target']}")
+    console.print(f"  原则: {', '.join(summary['principles'])}")
+    console.print(f"  路线图阶段: {summary['roadmap_phases']}")
+
+
+def cmd_roadmap(_args: argparse.Namespace) -> None:
+    tracker = RoadmapTracker()
+    roadmap = tracker.roadmap
+    console.print("[bold]企业实施路线图[/]\n")
+    for phase in roadmap:
+        console.print(f"- {phase.get('phase')} ({phase.get('timeline')})")
+        for goal in phase.get("goals", []):
+            console.print(f"    目标: {goal}")
+        for acceptance in phase.get("acceptance", []):
+            console.print(f"    验收: {acceptance}")
+    summary = tracker.milestone_summary()
+    console.print(
+        f"\n高风险项: {summary['high_risk_count']} | 验收项总数: {summary['acceptance_count']}"
+    )
+
+
+def cmd_governance(_args: argparse.Namespace) -> None:
+    governance = ReportGovernance()
+    report_type = _args.type
+    risk = _args.risk
+    decision = governance.resolve(report_type, risk)
+    console.print(f"[bold]报告治理策略 ({report_type})[/]\n")
+    console.print(f"  模板版本: {decision.template_version}")
+    console.print(f"  需审批: {'是' if decision.approval_required else '否'}")
+    console.print(f"  审批角色: {decision.approver_role}")
+    console.print(f"  分发渠道: {', '.join(decision.distribution_channels)}")
+    console.print(f"  保留周期: {decision.retention_days} 天")
 
 
 def cmd_models(_args: argparse.Namespace) -> None:
@@ -173,6 +235,23 @@ def main() -> None:
 
     p_weekly = sub.add_parser("weekly", help="生成周报")
     p_weekly.set_defaults(func=cmd_weekly)
+
+    p_enterprise = sub.add_parser("enterprise-report", help="生成企业级治理报告")
+    p_enterprise.set_defaults(func=cmd_enterprise_report)
+
+    p_boundary = sub.add_parser("boundary-check", help="校验域边界与数据边界")
+    p_boundary.set_defaults(func=cmd_boundary_check)
+
+    p_architecture = sub.add_parser("architecture", help="查看企业架构摘要")
+    p_architecture.set_defaults(func=cmd_architecture)
+
+    p_roadmap = sub.add_parser("roadmap", help="查看四阶段实施路线图")
+    p_roadmap.set_defaults(func=cmd_roadmap)
+
+    p_governance = sub.add_parser("governance", help="查看报告治理策略")
+    p_governance.add_argument("--type", choices=["daily", "weekly"], default="weekly")
+    p_governance.add_argument("--risk", choices=["normal", "high"], default="normal")
+    p_governance.set_defaults(func=cmd_governance)
 
     p_models = sub.add_parser("models", help="查看模型列表")
     p_models.add_argument("--region", choices=["domestic", "international"])

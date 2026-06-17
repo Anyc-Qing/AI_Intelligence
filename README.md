@@ -11,6 +11,7 @@ AI 情报分析系统 — 追踪最新大模型、对比 AI 编程工具、自�
 | **情报采集** | RSS 自动采集国际国内 AI 资讯 |
 | **日报** | 每日自动汇总模型动态、工具更新、国内资讯 |
 | **周报** | 每周趋势分析、深度工具对比、行动建议 |
+| **企业架构治理** | 领域边界校验、准确性链路、报告审批与分发策略 |
 | **可扩展** | YAML 配置 + CLI 命令，轻松添加新模型/工具/信源 |
 
 ## 快速开始
@@ -35,6 +36,12 @@ python -m src.main tools --detail
 
 # 6. 国际国内对比
 python -m src.main compare
+
+# 7. 企业架构与治理
+python -m src.main architecture
+python -m src.main boundary-check
+python -m src.main governance --type weekly --risk high
+python -m src.main enterprise-report
 ```
 
 ## 命令参考
@@ -49,6 +56,11 @@ python -m src.main models --region domestic  # 仅国内模型
 python -m src.main tools            # 工具排名
 python -m src.main tools --region international --detail
 python -m src.main compare          # 国际国内工具对比
+python -m src.main architecture     # 企业架构摘要
+python -m src.main roadmap          # 四阶段实施路线图
+python -m src.main boundary-check   # 领域与数据边界校验
+python -m src.main governance --type weekly --risk high  # 治理策略查看
+python -m src.main enterprise-report # 企业级治理报告
 python -m src.main add-tool --file examples/add_tool_template.json
 python -m src.main add-model --file examples/add_model_template.json
 python -m src.main status           # 系统状态
@@ -62,10 +74,15 @@ AI_Intelligence/
 │   ├── models.yaml          # 模型注册表（版本、评分、国内访问）
 │   ├── coding_tools.yaml    # 编程工具对比数据
 │   ├── sources.yaml         # RSS 情报源
-│   └── settings.yaml        # 全局配置
+│   ├── report_governance.yaml     # 报告治理策略
+│   ├── enterprise_architecture.yaml # 企业架构与路线图
+│   ├── risk_register.yaml          # 风险台账与缓解策略
+│   └── settings.yaml              # 全局配置
 ├── src/
 │   ├── collectors/          # RSS 采集
 │   ├── analyzers/           # 模型追踪 & 工具对比
+│   ├── architecture/        # 领域边界与架构基线
+│   ├── governance/          # 准确性链路与报告治理
 │   ├── reports/             # 日报 & 周报生成
 │   └── main.py              # CLI 入口
 ├── data/

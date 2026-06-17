@@ -8,7 +8,9 @@ from typing import Any
 
 from src.analyzers.model_tracker import ModelTracker
 from src.analyzers.tool_comparator import ToolComparator
+from src.architecture.domain_registry import DomainRegistry
 from src.config_loader import get_settings
+from src.governance.report_governance import ReportGovernance
 from src.storage.database import Storage
 
 
@@ -18,6 +20,8 @@ class WeeklyReportGenerator:
         self.storage = Storage()
         self.model_tracker = ModelTracker()
         self.tool_comparator = ToolComparator()
+        self.domain_registry = DomainRegistry()
+        self.report_governance = ReportGovernance()
         self.lookback = (
             self.settings.get("reports", {}).get("weekly", {}).get("lookback_days", 7)
         )
@@ -37,9 +41,13 @@ class WeeklyReportGenerator:
             f"",
             self._section_executive_summary(items),
             self._section_trends(items),
+            self._section_accuracy(items),
+            self.report_governance.governance_markdown("weekly", risk_level=self._risk_level(items)),
+            self._section_domain_boundary(),
             self._section_model_landscape(),
             self._section_domestic_models(),
             self._section_tool_comparison(),
+            self._section_roadmap(),
             self._section_top_stories(items),
             self._section_outlook(),
         ]
@@ -69,6 +77,24 @@ class WeeklyReportGenerator:
             comparison["recommendation"],
             "",
         ]
+        return "\n".join(lines)
+
+    def _section_accuracy(self, items: list[dict[str, Any]]) -> str:
+        lines = ["## 🎯 准确性治理", ""]
+        scored = [i for i in items if i.get("accuracy")]
+        if not scored:
+            lines.append("_本周暂无准确性评估数据_")
+            lines.append("")
+            return "\n".join(lines)
+
+        avg_final = sum(i["accuracy"].get("final_score", 0) for i in scored) / len(scored)
+        high_risk = sum(1 for i in scored if i["accuracy"].get("conflict_risk", 0) > 0.6)
+        manual_review = sum(1 for i in scored if i["accuracy"].get("review_required"))
+        lines.append(f"- 平均准确性得分: **{avg_final:.2f}**")
+        lines.append(f"- 高冲突风险条目: **{high_risk}**")
+        lines.append(f"- 触发人工复核: **{manual_review}**")
+        lines.append("- 审计要求: 所有关键结论必须附 trace_id")
+        lines.append("")
         return "\n".join(lines)
 
     def _section_trends(self, items: list[dict[str, Any]]) -> str:
@@ -118,6 +144,21 @@ class WeeklyReportGenerator:
                 default=0,
             )
             lines.append(f"{i}. **{m['vendor']} {m['id']}** ({latest}) — 编程评分 {best_score}")
+        lines.append("")
+        return "\n".join(lines)
+
+    def _section_domain_boundary(self) -> str:
+        violations = self.domain_registry.validate_cross_domain_access()
+        lines = ["## 🧭 域边界与数据边界", ""]
+        lines.append("- 领域结构: business + intelligence 双域")
+        if not violations:
+            lines.append("- 边界校验: **通过**（未发现冲突边）")
+        else:
+            lines.append(f"- 边界校验: **失败**（{len(violations)} 个冲突）")
+            for issue in violations[:5]:
+                lines.append(
+                    f"  - {issue.from_domain} -> {issue.to_domain}: {issue.reason}"
+                )
         lines.append("")
         return "\n".join(lines)
 
@@ -176,7 +217,34 @@ class WeeklyReportGenerator:
         ]
         return "\n".join(lines)
 
+    def _section_roadmap(self) -> str:
+        roadmap = self.domain_registry.config.get("roadmap", [])
+        lines = ["## 🗺 实施路线进展基线", ""]
+        for phase in roadmap:
+            lines.append(f"- {phase.get('phase')} ({phase.get('timeline')}):")
+            for goal in phase.get("goals", []):
+                lines.append(f"  - 目标: {goal}")
+            for item in phase.get("acceptance", []):
+                lines.append(f"  - 验收: {item}")
+        lines.append("")
+        return "\n".join(lines)
+
+    @staticmethod
+    def _risk_level(items: list[dict[str, Any]]) -> str:
+        if not items:
+            return "normal"
+        high_risk = sum(
+            1 for item in items
+            if item.get("accuracy", {}).get("review_required")
+        )
+        ratio = high_risk / max(len(items), 1)
+        return "high" if ratio >= 0.3 else "normal"
+
     def run_and_save(self, end_date: date | None = None) -> str:
         content = self.generate(end_date)
-        path = self.storage.save_report("weekly", content, end_date)
+        metadata = self.report_governance.build_report_metadata(
+            "weekly",
+            risk_level=self._risk_level(self.storage.get_raw_items(days=self.lookback)),
+        )
+        path = self.storage.save_report("weekly", content, end_date, metadata)
         return str(path)
